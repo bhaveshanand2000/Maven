@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhavesh Anand — Staff Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEF0F3;
+    --paper-2:#F6F7F9;
+    --asphalt:#23262E;
+    --asphalt-soft:#3A3E48;
+    --marigold:#F4B43A;
+    --petrol:#0E7C86;
+    --clay:#D9694A;
+    --mist:#8A8F99;
+    --line:#D7DBE0;
+    --font-display:'Bricolage Grotesque', system-ui, sans-serif;
+    --font-body:'Inter', system-ui, sans-serif;
+    --font-mono:'Space Mono', ui-monospace, 'SFMono-Regular', monospace;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body);
+    color:var(--asphalt);
+    background:var(--paper);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--marigold);color:var(--asphalt)}
+
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+
+  .mono{font-family:var(--font-mono)}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--petrol);font-weight:700;
+  }
+
+  a{color:inherit}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  :focus-visible{outline:2.5px solid var(--petrol);outline-offset:3px;border-radius:4px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 28px;
+    background:color-mix(in srgb, var(--paper) 82%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:-.01em}
+  .brand .dot{color:var(--marigold)}
+  .navlinks{display:flex;gap:22px;font-family:var(--font-mono);font-size:12.5px;letter-spacing:.04em}
+  .navlinks a{text-decoration:none;color:var(--asphalt-soft);transition:color .2s;cursor:pointer}
+  .navlinks a:hover{color:var(--petrol)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:90px 0 70px;position:relative}
+  .hero .eyebrow{margin-bottom:22px}
+  .hero h1{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(44px, 9vw, 96px);
+    line-height:.95;letter-spacing:-.03em;
+    margin-bottom:26px;
+  }
+  .hero h1 .accent{color:var(--clay)}
+  .hero .lede{
+    max-width:640px;font-size:clamp(17px,2.4vw,20px);
+    color:var(--asphalt-soft);line-height:1.55;
+  }
+  .hero .cta{
+    display:inline-flex;align-items:center;gap:10px;margin-top:34px;
+    font-family:var(--font-mono);font-weight:700;font-size:13.5px;
+    letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
+    color:var(--asphalt);padding:13px 20px;border:1.5px solid var(--asphalt);
+    border-radius:40px;transition:background .2s, color .2s, transform .2s;cursor:pointer;
+  }
+  .hero .cta:hover{background:var(--asphalt);color:var(--paper-2);transform:translateY(-2px)}
+  .hero .cta .arr{transition:transform .25s}
+  .hero .cta:hover .arr{transform:translateY(3px)}
+
+  /* trip log */
+  .triplog{
+    display:flex;flex-wrap:wrap;gap:0;margin-top:64px;
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:var(--paper-2);
+  }
+  .triplog .cell{
+    flex:1 1 130px;padding:20px 22px;
+    border-right:1px solid var(--line);
+  }
+  .triplog .cell:last-child{border-right:none}
+  .triplog .num{font-family:var(--font-display);font-weight:800;font-size:30px;letter-spacing:-.02em}
+  .triplog .lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);margin-top:4px}
+
+  /* ---------- section heads ---------- */
+  .sechead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+  .sechead h2{font-family:var(--font-display);font-weight:800;font-size:clamp(28px,4.5vw,40px);letter-spacing:-.02em}
+  .sechead .meta{font-family:var(--font-mono);font-size:12px;color:var(--mist);letter-spacing:.06em}
+
+  /* ---------- journey ---------- */
+  .journey{padding:80px 0 90px;position:relative;border-top:1px solid var(--line)}
+  .journey .intro{max-width:560px;color:var(--asphalt-soft);margin-bottom:30px}
+
+  .roadbox{
+    position:relative;border-radius:18px;overflow:hidden;
+    background:
+      linear-gradient(0deg, var(--paper-2), var(--paper-2)),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, var(--line) 39px, var(--line) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, var(--line) 39px, var(--line) 40px);
+    border:1px solid var(--line);
+  }
+  .roadbox svg{display:block;width:100%;height:auto}
+
+  .node{cursor:pointer}
+  .node .ring{fill:var(--paper-2);stroke:var(--asphalt);stroke-width:2.5;transition:fill .25s, r .25s}
+  .node .label{font-family:var(--font-mono);font-weight:700;font-size:13px;fill:var(--asphalt);text-anchor:middle;dominant-baseline:central;pointer-events:none;transition:fill .25s}
+  .node:hover .ring{fill:var(--marigold)}
+  .node.active .ring{fill:var(--petrol);stroke:var(--petrol)}
+  .node.active .label{fill:var(--paper-2)}
+
+  #bike path,#bike line{stroke:var(--asphalt);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  #bike circle.wheel{stroke:var(--asphalt);stroke-width:2.4;fill:var(--paper-2)}
+  #bike circle.hub{fill:var(--marigold);stroke:none}
+
+  /* chips + controls */
+  .controls{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+  .chip{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:.03em;
+    padding:8px 13px;border-radius:30px;border:1.5px solid var(--line);
+    color:var(--asphalt-soft);background:var(--paper-2);transition:all .2s;white-space:nowrap;
+  }
+  .chip:hover{border-color:var(--asphalt)}
+  .chip.active{background:var(--asphalt);color:var(--paper-2);border-color:var(--asphalt)}
+  .chip .stop{color:var(--marigold);font-weight:700;margin-right:6px}
+  .chip.active .stop{color:var(--marigold)}
+  .navbtns{display:flex;gap:8px}
+  .navbtn{
+    width:42px;height:42px;border-radius:50%;border:1.5px solid var(--asphalt);
+    display:grid;place-items:center;transition:all .2s;color:var(--asphalt);
+  }
+  .navbtn:hover{background:var(--asphalt);color:var(--paper-2)}
+  .navbtn:disabled{opacity:.3;cursor:not-allowed}
+  .navbtn:disabled:hover{background:none;color:var(--asphalt)}
+  .navbtn svg{width:18px;height:18px}
+
+  /* detail panel */
+  .panel{
+    margin-top:24px;background:var(--paper-2);border:1px solid var(--line);
+    border-radius:18px;padding:30px 32px;
+    display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;
+  }
+  .panel .stamp{
+    font-family:var(--font-mono);font-weight:700;
+    width:84px;height:84px;border-radius:14px;
+    background:var(--asphalt);color:var(--marigold);
+    display:grid;place-items:center;font-size:24px;letter-spacing:.02em;
+  }
+  .panel .pcontent .pkicker{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--petrol);font-weight:700}
+  .panel .pcontent h3{font-family:var(--font-display);font-weight:700;font-size:clamp(22px,3.5vw,28px);letter-spacing:-.02em;margin:6px 0 4px}
+  .panel .pcontent .pplace{font-family:var(--font-mono);font-size:13px;color:var(--mist);margin-bottom:14px}
+  .panel .pcontent .pbody{color:var(--asphalt-soft);max-width:580px;font-size:16px}
+  .panel .ptags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .panel .ptags span{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em;padding:5px 11px;border-radius:20px;background:var(--paper);border:1px solid var(--line);color:var(--asphalt-soft)}
+  .panel.swap{animation:swap .4s ease}
+  @keyframes swap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ---------- experience ---------- */
+  .exp{padding:80px 0 90px;border-top:1px solid var(--line)}
+  .era{margin-top:42px}
+  .era-label{
+    font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--petrol);display:flex;align-items:center;gap:12px;margin-bottom:6px;
+  }
+  .era-label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .role{
+    display:grid;grid-template-columns:248px 1fr;gap:34px;
+    padding:28px 0;border-top:1px solid var(--line);
+  }
+  .role:first-of-type{border-top:none}
+  .role .who .co{font-family:var(--font-display);font-weight:700;font-size:21px;letter-spacing:-.01em}
+  .role .who .ro{font-family:var(--font-mono);font-size:12.5px;color:var(--asphalt-soft);margin-top:4px}
+  .role .who .loc{font-family:var(--font-mono);font-size:11.5px;color:var(--mist);margin-top:8px;letter-spacing:.03em}
+  .role .what p{color:var(--asphalt-soft);font-size:15.5px;max-width:600px}
+  .role .what .rtags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .role .what .rtags span{font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;padding:5px 11px;border-radius:20px;border:1px solid var(--line);color:var(--asphalt-soft);background:var(--paper-2)}
+  .role .who .co .now{display:inline-block;margin-left:8px;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--asphalt);background:var(--marigold);padding:2px 8px;border-radius:20px;vertical-align:middle}
+
+  /* ---------- off the road ---------- */
+  .offroad{padding:80px 0 90px;border-top:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+  .card{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:18px;
+    padding:26px 24px;transition:transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .card:hover{transform:translateY(-5px);border-color:var(--asphalt);box-shadow:0 14px 30px -18px rgba(35,38,46,.4)}
+  .card .ic{width:42px;height:42px;color:var(--asphalt);margin-bottom:18px}
+  .card:hover .ic{color:var(--clay)}
+  .card .ic svg{width:100%;height:100%}
+  .card h4{font-family:var(--font-display);font-weight:700;font-size:19px;letter-spacing:-.01em;margin-bottom:8px}
+  .card p{font-size:14.5px;color:var(--asphalt-soft);line-height:1.5}
+  .card .tag{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);display:block;margin-bottom:14px}
+
+  /* ---------- footer ---------- */
+  .foot{background:var(--asphalt);color:var(--paper);padding:70px 0 50px;border-radius:28px 28px 0 0}
+  .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;align-items:flex-end}
+  .foot .eyebrow{color:var(--marigold)}
+  .foot h2{font-family:var(--font-display);font-weight:800;font-size:clamp(30px,5vw,52px);letter-spacing:-.02em;line-height:1;margin:14px 0 18px;max-width:560px}
+  .foot p{color:#B8BCC4;max-width:440px;font-size:15px}
+  .foot .links{display:flex;flex-direction:column;gap:10px;font-family:var(--font-mono);font-size:14px}
+  .foot .links a{text-decoration:none;color:var(--paper);display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+  .foot .links a:hover{color:var(--marigold)}
+  .foot .links a .arr{transition:transform .2s}
+  .foot .links a:hover .arr{transform:translate(3px,-3px)}
+  .foot .colophon{margin-top:46px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-family:var(--font-mono);font-size:11.5px;color:#7C828D;letter-spacing:.04em}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .role{grid-template-columns:1fr;gap:14px}
+  }
+  @media (max-width:760px){
+    .navlinks{display:none}
+    .hero{padding:60px 0 50px}
+    .triplog{margin-top:44px}
+    .triplog .cell{flex:1 1 50%;border-bottom:1px solid var(--line)}
+    .triplog .cell:nth-child(odd){border-right:1px solid var(--line)}
+    .triplog .cell:nth-child(even){border-right:none}
+    .panel{grid-template-columns:1fr;gap:18px}
+    .panel .stamp{width:64px;height:64px;font-size:19px}
+    .grid{grid-template-columns:1fr 1fr;gap:12px}
+  }
+  @media (max-width:460px){
+    .grid{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto}
+    .reveal{transition:none;opacity:1;transform:none}
+    .panel.swap{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Bhavesh Anand<span class="dot">.</span></div>
+  <nav class="navlinks">
+    <a data-target="#journey" role="button" tabindex="0">The route</a>
+    <a data-target="#experience" role="button" tabindex="0">Experience</a>
+    <a data-target="#offroad" role="button" tabindex="0">Off the road</a>
+    <a data-target="#connect" role="button" tabindex="0">Connect</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Staff Product Designer</p>
+      <h1>Designing<br>across<br>three&nbsp;<span class="accent">continents.</span></h1>
+      <p class="lede">A designer shaped by two crafts, three countries, and fifteen years of work — from broadcast graphics and brand design in New Zealand and India to product teams across the United States.</p>
+      <a class="cta" data-target="#journey" role="button" tabindex="0">Follow the route <span class="arr">↓</span></a>
+
+      <div class="triplog reveal">
+        <div class="cell"><div class="num">15</div><div class="lbl">Years in design</div></div>
+        <div class="cell"><div class="num">7</div><div class="lbl">Companies</div></div>
+        <div class="cell"><div class="num">4</div><div class="lbl">Product teams</div></div>
+        <div class="cell"><div class="num">3</div><div class="lbl">Countries lived</div></div>
+        <div class="cell"><div class="num">2</div><div class="lbl">Design degrees</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="journey" id="journey">
+    <div class="wrap">
+      <div class="sechead reveal">
+        <h2>The route so far</h2>
+        <span class="meta">5 stops · IND → NZL → USA</span>
+      </div>
+      <p class="intro reveal">Tap a stop, use the arrows, or ride the arrow keys. The bike follows the road the way the career did.</p>
+
+      <div class="roadbox reveal">
+        <svg id="road" viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path id="asphalt" fill="none" stroke="var(--asphalt)" stroke-width="26" stroke-linecap="round"/>
+          <path id="centerline" fill="none" stroke="var(--marigold)" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 13"/>
+          <g id="nodes"></g>
+          <g id="bike">
+            <circle class="wheel" cx="-17" cy="0" r="9"/>
+            <circle class="wheel" cx="17" cy="0" r="9"/>
+            <circle class="hub" cx="-17" cy="0" r="2.4"/>
+            <circle class="hub" cx="17" cy="0" r="2.4"/>
+            <path d="M-17 0 L-9 -11 L7 -11 L17 0"/>
+            <path d="M-12 -11 L-4 -19 L6 -19 L9 -11"/>
+            <path d="M9 -11 L15 -20 L21 -20"/>
+            <circle class="hub" cx="0" cy="-11" r="1.6"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="controls reveal">
+        <div class="navbtns">
+          <button class="navbtn" id="prev" aria-label="Previous stop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button class="navbtn" id="next" aria-label="Next stop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="panel" id="panel">
+        <div class="stamp" id="pstamp">IN</div>
+        <div class="pcontent">
+          <div class="pkicker" id="pkicker"></div>
+          <h3 id="ptitle"></h3>
+          <div class="pplace" id="pplace"></div>
+          <p class="pbody" id="pbody"></p>
+          <div class="ptags" id="ptags"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="exp" id="experience">
+    <div class="wrap">
+      <div class="sechead reveal">
+        <h2>Experience</h2>
+        <span class="meta">15 years · most recent first</span>
+      </div>
+
+      <div class="era reveal">
+        <div class="era-label">Product &amp; UX · United States</div>
+
+        <div class="role">
+          <div class="who">
+            <div class="co">ServiceNow<span class="now">Now</span></div>
+            <div class="ro">Staff Product Designer</div>
+            <div class="loc">United States</div>
+          </div>
+          <div class="what">
+            <p>Spearheaded the design strategy for AI-driven workflows — summarization, insight generation, and task automation in the Strategic Planning Workspace — using emerging AI tools to accelerate concept development. Redesigned the Enterprise Architect Workspace, aligning cross-functional leadership on a revised information architecture and partnering with Product to define the long-term roadmap.</p>
+            <div class="rtags"><span>AI design</span><span>Enterprise product</span><span>Scalable design frameworks</span></div>
+          </div>
+        </div>
+
+        <div class="role">
+          <div class="who">
+            <div class="co">Bloomberg</div>
+            <div class="ro">UX Designer</div>
+            <div class="loc">United States</div>
+          </div>
+          <div class="what">
+            <p>Built a unified framework for a new communication and collaboration center to improve discoverability across the Bloomberg Terminal's vast feature set — translating complex research into streamlined, production-ready designs that helped users get more from the platform's many tools and modules.</p>
+            <div class="rtags"><span>Information architecture</span><span>Research to production</span></div>
+          </div>
+        </div>
+
+        <div class="role">
+          <div class="who">
+            <div class="co">Twilio</div>
+            <div class="ro">Staff Product Designer</div>
+            <div class="loc">United States</div>
+          </div>
+          <div class="what">
+            <p>Drove product expansion by designing sophisticated SMS marketing and email branching workflows, enabling the platform to capture high-value, advanced users.</p>
+            <div class="rtags"><span>Logic-based automation</span><span>User research</span></div>
+          </div>
+        </div>
+
+        <div class="role">
+          <div class="who">
+            <div class="co">Lucid Software</div>
+            <div class="ro">UX Designer</div>
+            <div class="loc">United States</div>
+          </div>
+          <div class="what">
+            <p>Co-created Lucid's first design system and component library, and personally designed more than 20 features for the product. Created the early concept designs for Lucidspark, now a launched product. Supported the team's growth from 5 to 20 designers while establishing design-led processes in an agile startup culture.</p>
+            <div class="rtags"><span>Design system</span><span>0-to-1 design</span><span>Culture champion</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="era reveal">
+        <div class="era-label">Broadcast, brand &amp; motion · New Zealand · India</div>
+
+        <div class="role">
+          <div class="who">
+            <div class="co">Fractal Ink Design Studio</div>
+            <div class="ro">UX Designer</div>
+            <div class="loc">India</div>
+          </div>
+          <div class="what">
+            <p>Designed B2C websites and brand identities for SMB clients — translating brand values into cohesive digital experiences. A foundational period for the transition from graphic design into product design and user-centric UX workflows.</p>
+          </div>
+        </div>
+
+        <div class="role">
+          <div class="who">
+            <div class="co">TVNZ &amp; CNBC</div>
+            <div class="ro">Graphic Designer &amp; Animator</div>
+            <div class="loc">New Zealand · Asia-Pacific · 6 years</div>
+          </div>
+          <div class="what">
+            <p>Six years as a visual and motion designer for prime-time news and television, creating 2D and 3D content for multilingual audiences across Asia and the Pacific. Work also spanned print, logo, and brand design — the visual foundation carried into everything since.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFF THE ROAD -->
+  <section class="offroad" id="offroad">
+    <div class="wrap">
+      <div class="sechead reveal">
+        <h2>Off the road</h2>
+        <span class="meta">when the laptop closes</span>
+      </div>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="34" r="8"/><circle cx="37" cy="34" r="8"/><path d="M11 34l8-13h11"/><path d="M19 21l-4-6h-5"/><path d="M30 21l7 13"/><path d="M30 21l4-6h4"/></svg></div>
+          <span class="tag">Two wheels</span>
+          <h4>Motorcycling</h4>
+          <p>Open road, no UI. The literal version of the map above.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16h7l3-5h16l3 5h7v22H6z"/><circle cx="24" cy="27" r="8"/></svg></div>
+          <span class="tag">The frame</span>
+          <h4>Photography</h4>
+          <p>Always hunting for the composition hiding inside the scene.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="32" height="32" rx="5"/><circle cx="17" cy="17" r="2.6" fill="currentColor"/><circle cx="31" cy="17" r="2.6" fill="currentColor"/><circle cx="24" cy="24" r="2.6" fill="currentColor"/><circle cx="17" cy="31" r="2.6" fill="currentColor"/><circle cx="31" cy="31" r="2.6" fill="currentColor"/></svg></div>
+          <span class="tag">At the table</span>
+          <h4>Board games</h4>
+          <p>Strategy, a little chance, and good company stacked in boxes.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 8l12 12-6 6-12-12z"/><path d="M22 14l-12 12 6 6 6-6"/><path d="M8 40l8-8"/><path d="M30 30l8 8"/></svg></div>
+          <span class="tag">Always a project</span>
+          <h4>DIY remodeling</h4>
+          <p>Turning a house into a to-do list, one half-finished room at a time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="foot" id="connect">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Let's connect</p>
+      <h2>Staff Product Designer, currently at ServiceNow.</h2>
+      <p>Off the clock: two wheels, a camera, a table full of board games, and a house that's perpetually half-remodeled.</p>
+    </div>
+    <div class="links">
+      <a href="https://www.bhaveshanand.com" target="_blank" rel="noopener">Portfolio <span class="arr">↗</span></a>
+      <a href="https://www.linkedin.com/in/bhaveshanand/" target="_blank" rel="noopener">LinkedIn <span class="arr">↗</span></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var milestones = [
+    { code:"IN", kicker:"Origin", title:"Born in India", place:"India · where the road starts",
+      body:"Home for the first chapter — and the starting point of a route that now spans three continents.",
+      tags:["Roots","India"] },
+    { code:"NZ", kicker:"Foundation · 2005–2007", title:"B.Des, Graphic Design", place:"Wanganui School of Design, Waikato University · New Zealand",
+      body:"Where a love of type, image, and craft became a discipline — the visual grammar everything since has been built on.",
+      tags:["Graphic Design","New Zealand"] },
+    { code:"TV", kicker:"Craft · ~8 years", title:"Broadcast, brand & motion design", place:"TVNZ · CNBC · Fractal Ink · New Zealand & India",
+      body:"Six years designing 2D and 3D motion graphics for prime-time news across Asia-Pacific, plus print and brand work — then B2C web and brand identities at Fractal Ink, the bridge toward UX.",
+      tags:["Motion graphics","Brand","Print"] },
+    { code:"US", kicker:"Pivot · 2015–2017", title:"M.S., Human–Computer Interaction", place:"Indiana University · Indiana, USA",
+      body:"Trading ink and broadcast for pixels and people — a deliberate move into designing digital products around how humans actually think.",
+      tags:["HCI","UX Research"] },
+    { code:"PD", kicker:"Product · 9 years", title:"Product Design & UX", place:"Lucid · Twilio · Bloomberg · ServiceNow · USA",
+      body:"Nine years shaping software at Lucid Software, Twilio, Bloomberg, and ServiceNow — now Staff Product Designer leading AI-driven workspace design at ServiceNow.",
+      tags:["Design systems","0-to-1","AI design","Enterprise"] }
+  ];
+
+  var fracs = [0, 0.25, 0.5, 0.75, 1];
+  var asphalt = document.getElementById('asphalt');
+  var centerline = document.getElementById('centerline');
+  var svg = document.getElementById('road');
+  var nodesG = document.getElementById('nodes');
+  var bike = document.getElementById('bike');
+  var current = 0, totalLen = 0, animId = null, lastIndex = 0;
+
+  var chipsEl = document.getElementById('chips');
+  var chipBtns = [];
+  milestones.forEach(function(m, i){
+    var b = document.createElement('button');
+    b.className = 'chip';
+    b.innerHTML = '<span class="stop">0' + (i+1) + '</span>' + m.title;
+    b.addEventListener('click', function(){ goTo(i, true); });
+    chipsEl.appendChild(b);
+    chipBtns.push(b);
+  });
+
+  var nodeEls = [];
+  milestones.forEach(function(m, i){
+    var g = document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('class','node');
+    g.setAttribute('tabindex','0');
+    g.setAttribute('role','button');
+    g.setAttribute('aria-label','Stop ' + (i+1) + ': ' + m.title);
+    var c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('class','ring'); c.setAttribute('r','16');
+    var t = document.createElementNS('http://www.w3.org/2000/svg','text');
+    t.setAttribute('class','label'); t.textContent = (i+1);
+    g.appendChild(c); g.appendChild(t);
+    g.addEventListener('click', function(){ goTo(i, true); });
+    g.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); goTo(i, true);} });
+    nodesG.appendChild(g);
+    nodeEls.push({g:g, ring:c, label:t});
+  });
+
+  function pathData(){
+    var w = window.innerWidth;
+    if (w <= 760){
+      svg.setAttribute('viewBox','0 0 360 1000');
+      return 'M 180 60 C 180 200 60 200 60 340 C 60 480 300 480 300 620 C 300 760 60 760 60 900 C 60 950 120 950 180 950';
+    }
+    svg.setAttribute('viewBox','0 0 1000 360');
+    return 'M 60 250 C 180 250 180 90 300 90 C 420 90 420 270 540 270 C 660 270 660 90 780 90 C 900 90 900 200 940 200';
+  }
+
+  function layout(){
+    var d = pathData();
+    asphalt.setAttribute('d', d);
+    centerline.setAttribute('d', d);
+    totalLen = asphalt.getTotalLength();
+    nodeEls.forEach(function(n, i){
+      var p = asphalt.getPointAtLength(totalLen * fracs[i]);
+      n.g.setAttribute('transform', 'translate(' + p.x + ',' + p.y + ')');
+    });
+    placeBike(totalLen * fracs[current]);
+  }
+
+  function placeBike(len){
+    len = Math.max(0, Math.min(totalLen, len));
+    var p = asphalt.getPointAtLength(len);
+    var ahead = asphalt.getPointAtLength(Math.min(totalLen, len + 1));
+    var behind = asphalt.getPointAtLength(Math.max(0, len - 1));
+    var ang = Math.atan2(ahead.y - behind.y, ahead.x - behind.x) * 180 / Math.PI;
+    if (window.innerWidth <= 760){ ang = 0; }
+    bike.setAttribute('transform', 'translate(' + p.x + ',' + p.y + ') rotate(' + ang + ')');
+  }
+
+  function animateBike(toLen){
+    if (animId) cancelAnimationFrame(animId);
+    var fromLen = totalLen * fracs[lastIndex];
+    if (reduce){ placeBike(toLen); return; }
+    var start = null, dur = 750;
+    function ease(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+    function step(ts){
+      if(!start) start = ts;
+      var t = Math.min(1, (ts - start) / dur);
+      placeBike(fromLen + (toLen - fromLen) * ease(t));
+      if(t < 1){ animId = requestAnimationFrame(step); }
+    }
+    animId = requestAnimationFrame(step);
+  }
+
+  function goTo(i, animate){
+    i = Math.max(0, Math.min(milestones.length - 1, i));
+    var m = milestones[i];
+    nodeEls.forEach(function(n, idx){ n.g.classList.toggle('active', idx === i); });
+    chipBtns.forEach(function(b, idx){ b.classList.toggle('active', idx === i); });
+
+    document.getElementById('pstamp').textContent = m.code;
+    document.getElementById('pkicker').textContent = m.kicker;
+    document.getElementById('ptitle').textContent = m.title;
+    document.getElementById('pplace').textContent = m.place;
+    document.getElementById('pbody').textContent = m.body;
+    var tagWrap = document.getElementById('ptags');
+    tagWrap.innerHTML = '';
+    m.tags.forEach(function(tg){ var s = document.createElement('span'); s.textContent = tg; tagWrap.appendChild(s); });
+
+    var panel = document.getElementById('panel');
+    panel.classList.remove('swap'); void panel.offsetWidth; if(!reduce) panel.classList.add('swap');
+
+    document.getElementById('prev').disabled = (i === 0);
+    document.getElementById('next').disabled = (i === milestones.length - 1);
+
+    var toLen = totalLen * fracs[i];
+    if (animate) { animateBike(toLen); } else { placeBike(toLen); }
+    lastIndex = i; current = i;
+  }
+
+  document.getElementById('prev').addEventListener('click', function(){ goTo(current - 1, true); });
+  document.getElementById('next').addEventListener('click', function(){ goTo(current + 1, true); });
+  document.addEventListener('keydown', function(e){
+    if (e.target && /input|textarea/i.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight'){ goTo(current + 1, true); }
+    if (e.key === 'ArrowLeft'){ goTo(current - 1, true); }
+  });
+
+  var rT;
+  window.addEventListener('resize', function(){
+    if (rT) cancelAnimationFrame(rT);
+    rT = requestAnimationFrame(function(){ layout(); });
+  });
+
+  function init(){ layout(); goTo(0, false); setTimeout(function(){ if(!reduce) animateBike(totalLen*fracs[0]); }, 250); }
+  if (document.readyState === 'complete') init();
+  else window.addEventListener('load', init);
+  layout(); goTo(0, false);
+
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); obs.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+
+  // In-page navigation via data-target (not real links, so no external-link prompt)
+  var topbar = document.querySelector('.topbar');
+  function scrollToTarget(id){
+    var target = document.querySelector(id);
+    if (!target) return;
+    var offset = (topbar ? topbar.offsetHeight : 0) + 12;
+    var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  document.querySelectorAll('[data-target]').forEach(function(el){
+    el.addEventListener('click', function(){ scrollToTarget(el.getAttribute('data-target')); });
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); scrollToTarget(el.getAttribute('data-target')); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
